@@ -1,0 +1,105 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #34495e;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 20px;
+}
+
+.title h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.display {
+    font-size: 1.5em;
+    margin-bottom: 80px;
+}
+
+.container {
+    margin: 0 auto;
+    display: grid;
+    /* Creates a 3x3 grid with equal-width columns */
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    /* Max width for desktop screens */
+    max-width: 300px; 
+    width: 90%; /* Responsive width for mobile */
+    aspect-ratio: 1 / 1; /* Ensures the container is always a perfect square */
+    margin-top: 20px;
+}
+
+.tile {
+    border: 3px solid #f1c40f;
+    min-height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em; /* Large text size */
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.1s;
+}
+
+/* Remove border on specific sides to make it look like a cohesive board */
+.tile:nth-child(1), .tile:nth-child(2), .tile:nth-child(3) { border-top: none; }
+.tile:nth-child(7), .tile:nth-child(8), .tile:nth-child(9) { border-bottom: none; }
+.tile:nth-child(1), .tile:nth-child(4), .tile:nth-child(7) { border-left: none; }
+.tile:nth-child(3), .tile:nth-child(6), .tile:nth-child(9) { border-right: none; }
+
+.playerX {
+    color: #2ecc71;
+}
+
+.playerO {
+    color: #3498db;
+}
+
+/* ------------------------------------------------ */
+/* Styling for the Announcer/Modal Screen */
+.announcer {
+    position: fixed; /* Fixed position relative to the viewport */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Dark, semi-transparent overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    z-index: 100; /* Ensure it's on top of everything */
+    padding: 20px;
+    /* Optional: Blur effect */
+    /* backdrop-filter: blur(5px); */
+}
+
+/* Button generated inside the announcer */
+#newGameButton {
+    background-color: #2ecc71; /* Green color for New Game */
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.6em; /* Relative to announcer font size */
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.2s;
+    font-weight: bold;
+}
+
+#newGameButton:hover {
+    background-color: #27ae60;
+}
+
+/* Utility Class */
+.hide {
+    display: none;
+}
